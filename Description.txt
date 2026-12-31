@@ -1,0 +1,1 @@
+Install wet-pixels - Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.

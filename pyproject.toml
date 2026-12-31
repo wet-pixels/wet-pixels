@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wet-pixels"
+version = "0.2.0"
+description = "Edit and animate pixel art, export sprite sheets with JSON, and light scenes in Godot 4.8."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["pixel-art", "sprite-sheets", "animation", "godot", "lighting"]
+requires-python = ">=3.10"
+dependencies = ["Pillow>=10"]
+
+[project.scripts]
+pixel = "wet_pixels.cli:main"
+wet-pixels = "wet_pixels.cli:main"
+
+[tool.setuptools]
+packages = ["wet_pixels"]
+package-dir = { wet_pixels = "skills/pixel/scripts/wet_pixels" }
+include-package-data = false
+
+[tool.setuptools.package-data]
+wet_pixels = [
+    "addons/wet_pixels/*",
+    "addons/wet_pixels/**/*",
+    "compat_020/README.md",
+    "compat_020/manifest.json",
+    "compat_020/capture.gd",
+    "compat_020/stage*.gd",
+    "compat_020/stage*.gdshader",
+    "compat_020/stage*.gdshaderinc",
+    "screen/reel.html",
+    "screen/reel.css",
+    "screen/reel.js",
+    "screen/ghost.png",
+    "screen/ballot.html",
+    "screen/ballot.css",
+    "screen/ballot.js",
+    "screen/web.html",
+    "screen/web_boot.js",
+    "screen/web_notices.gd",
+]
+
+[tool.setuptools.exclude-package-data]
+wet_pixels = ["**/*.uid", "**/*.import", "**/__pycache__/**", "**/cache/**", "**/caches/**", "**/.godot/**", "**/.*/**", "**/.*", "**/*.pyc", "**/*.tmp", "**/*~"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 108
+extend-exclude = ["build", "dist", ".agents"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests exercise the package after selecting its local directory.
+"tests/*.py" = ["E402"]
